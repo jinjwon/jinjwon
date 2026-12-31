@@ -47,9 +47,10 @@ def embed_fonts(svg):
     return svg.replace("<defs>", f"<defs><style>{''.join(css)}</style>", 1)
 NUMERALS = ["0", "I", "II", "III", "IV"]
 # Same order as the portfolio site. Hand-kept: the site has no API.
-PROJECTS = [("GOGO", "24.12–25.05", "학교 스포츠 행사 관리 · 승부 예측 플랫폼"),
-            ("광탈페", "25.04–25.09", "홍보 · 신청 · 투표 통합 행사 관리 플랫폼"),
-            ("EXPO", "24.06–25.05", "교육청 연수 · 박람회 통합 관리 플랫폼")]
+PROJECTS = [("VENDIT", "26.06–26.07", "숙박업 운영자를 위한 요금 관리 기능"),
+            ("EXPO", "24.12–25.05", "3만 명 규모 박람회 관리 플랫폼"),
+            ("GOGO", "24.12–25.05", "교내 체육대회 신청·일정·결과 통합 서비스"),
+            ("광탈페", "25.04–25.09", "홍보, 참가 신청, 투표를 한 곳에서 하는 축제 사이트")]
 
 
 def get(url, raw=False):
@@ -78,8 +79,8 @@ def theme_now():
 
 def menu_items(repos):
     items = [(n, f"{d} · {t}") for n, t, d in PROJECTS]
-    items += [(r["name"].upper(), f"{r.get('language') or 'code'} · recently pushed") for r in repos[:3]]
-    return items + [("PORTFOLIO", "전체 포트폴리오 보기 · framer")]
+    items += [(r["name"].upper(), f"{r.get('language') or 'code'} · recently pushed") for r in repos[:2]]
+    return items + [("PORTFOLIO", "jinwon-portfolio.vercel.app")]
 
 
 def cycle(i, n, slot=1.6):
@@ -144,8 +145,8 @@ def screen_p3r(user, repos, hero):
     stack of words center-right (selected = red on a white jagged tag), wallet box top-left, help line bottom-right."""
     W, H = 960, 540
     items = [(n, f"{d} · {t}") for n, t, d in PROJECTS]
-    items += [(r["name"].upper(), f"{r.get('language') or 'code'} · recently pushed") for r in repos[:3]]
-    items += [("PORTFOLIO", "전체 포트폴리오 보기 · framer")]
+    items += [(r["name"].upper(), f"{r.get('language') or 'code'} · recently pushed") for r in repos[:2]]
+    items += [("PORTFOLIO", "jinwon-portfolio.vercel.app")]
     n, slot = len(items), 1.6
     cyc = f'dur="{slot * n}s" repeatCount="indefinite"'
 
@@ -195,7 +196,7 @@ def screen_p3r(user, repos, hero):
     name = esc((user.get("name") or user["login"]).upper())
     bio = esc((user.get("bio") or "product designer · vibe coder")[:40])
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{name} — profile menu: projects GOGO, 광탈페, EXPO, recent repositories and portfolio.">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{name} — profile menu: projects VENDIT, EXPO, GOGO, 광탈페, recent repositories and portfolio.">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ff2ff"/><stop offset=".38" stop-color="#0a74ff"/><stop offset="1" stop-color="#0000c4"/></linearGradient>
 <linearGradient id="split" x1="0" y1="0" x2="1" y2=".35"><stop offset=".2" stop-color="#14000a"/><stop offset=".2" stop-color="#ff1428"/></linearGradient>
@@ -292,7 +293,7 @@ def screen_p4(user, repos, hero):
         for x, d, b in [(380, 9, 0), (560, 11, 2.5), (700, 8, 1), (860, 12, 4), (940, 10, 6)])
     sky = "430,0 960,0 960,196 610,258 452,330 296,178"
     name = esc((user.get("name") or user["login"]).split()[0].title()); bio = esc((user.get("bio") or "product designer · vibe coder")[:40])
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{name} — profile menu: projects GOGO, 광탈페, EXPO, recent repositories and portfolio.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{name} — profile menu: projects VENDIT, EXPO, GOGO, 광탈페, recent repositories and portfolio.">
 <defs><linearGradient id="y" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe92e"/><stop offset=".6" stop-color="#ffd000"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
 <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9dff"/><stop offset="1" stop-color="#a9e6ff"/></linearGradient>
 <linearGradient id="shard" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2742ff"/><stop offset=".6" stop-color="#ffffff"/></linearGradient>
@@ -368,7 +369,7 @@ def screen_p5(user, repos, hero):
                     f'<animateTransform attributeName="transform" type="rotate" values="0 {x} {y};90 {x} {y}" dur="{d}s" repeatCount="indefinite" additive="sum"/></path>'
                     for x, y, r, d in [(540, 40, 16, 6), (944, 400, 12, 5), (500, 490, 12, 7)])
     rp = user.get("public_repos", 0)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{esc((user.get("name") or user["login"]).upper())} — profile menu: projects GOGO, 광탈페, EXPO, recent repositories and portfolio.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{esc((user.get("name") or user["login"]).upper())} — profile menu: projects VENDIT, EXPO, GOGO, 광탈페, recent repositories and portfolio.">
 <defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5" cy="5" r="2.2" fill="#000000"/></pattern>
 <pattern id="zig" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="18" fill="#ffffff"/><rect width="9" height="18" fill="#0b0b0b"/></pattern>
 <clipPath id="c"><rect width="{W}" height="{H}" rx="10"/></clipPath></defs>
