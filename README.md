@@ -1,4 +1,4 @@
-<img src="assets/screen.svg?v=1798843973" width="100%" alt="김진원 Jinwon Kim, 프로덕트 디자이너 — profile menu (P3R in the morning, P4 in the afternoon, P5 at night). Projects: VENDIT, EXPO, GOGO, 광탈페. Recently pushed repositories." />
+<img src="assets/screen.svg?v=1798860376" width="100%" alt="김진원 Jinwon Kim, 프로덕트 디자이너 — profile menu (P3R in the morning, P4 in the afternoon, P5 at night). Projects: VENDIT, EXPO, GOGO, 광탈페. Recently pushed repositories." />
 
 <p align="center">
 <a href="https://jinwon-portfolio.vercel.app/#/vendit">VENDIT</a> ·
